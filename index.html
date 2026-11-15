@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Compra Semanal Gandia</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f6b3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Compra">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: app de una columna para el móvil; cabecera con resumen, pestañas pegajosas (Comprar / Mi lista / Buscar), tarjetas por supermercado */
+:root{
+  --bg:#f6f7f2; --surface:#ffffff; --fg:#1f2a1f; --muted:#5f6b5c; --line:#dfe4d8;
+  --leaf:#2f6b3a; --leaf-soft:#e3efe0; --on-leaf:#ffffff; --tomato:#c2412d; --tomato-soft:#fbe6e1; --amber:#8a5a00; --amber-soft:#fbf0d9;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Figtree","Segoe UI",system-ui,sans-serif;
+  --f-num:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141a14; --surface:#1c241c; --fg:#e8eee4; --muted:#a3b09f; --line:#2e392d;
+  --leaf:#7cc488; --leaf-soft:#233a26; --on-leaf:#10200f; --tomato:#ff8a73; --tomato-soft:#3a2420; --amber:#e8b44c; --amber-soft:#3a2e14; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141a14; --surface:#1c241c; --fg:#e8eee4; --muted:#a3b09f; --line:#2e392d;
+  --leaf:#7cc488; --leaf-soft:#233a26; --on-leaf:#10200f; --tomato:#ff8a73; --tomato-soft:#3a2420; --amber:#e8b44c; --amber-soft:#3a2e14; color-scheme:dark}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 56px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:800 clamp(28px,7vw,40px)/1.05 var(--f-display);margin:0;letter-spacing:-.02em;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0;font-size:14px}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.banner{background:var(--amber-soft);color:var(--fg);border-radius:10px;padding:10px 14px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font:600 19px/1.2 var(--f-display)}
+.stat span{color:var(--muted);font-size:13px}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:6px;padding-block:8px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{font:600 14px var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:8px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--leaf);border-color:var(--leaf);color:var(--on-leaf)}
+button:focus-visible,input:focus-visible,select:focus-visible,.chk:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
+section{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card h2{margin:0;padding:12px 16px;font:700 18px var(--f-display);display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.card h2 small{font:500 13px var(--f-body);color:var(--muted)}
+.item{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;padding:10px 16px;border-top:1px solid var(--line)}
+.card h2 + .item{border-top:0}
+.chk{width:22px;height:22px;margin-top:2px;accent-color:var(--leaf);cursor:pointer}
+.t{min-width:0}
+.p{font-weight:600}
+.a{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.pr{text-align:right;white-space:nowrap}
+.pr small{display:block;color:var(--muted);font-size:12px}
+.item.done .p,.item.done .a{text-decoration:line-through;opacity:.55}
+.tag{display:inline-block;font:600 11px var(--f-body);letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:6px;background:var(--tomato-soft);color:var(--tomato);margin-left:6px;vertical-align:1px}
+.tag.s{background:var(--leaf-soft);color:var(--leaf)}
+.grp{font:700 13px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 -4px}
+.prod{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.prod .head{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.prod h3{margin:0;font:600 16px var(--f-display)}
+.row{display:grid;grid-template-columns:86px 1fr auto;gap:8px;font-size:14px;padding:5px 0;border-top:1px dashed var(--line)}
+.row.best{background:var(--leaf-soft);margin-inline:-14px;padding-inline:14px;border-radius:6px;border-top-color:transparent}
+.row .s{font-weight:600}
+.row .a a{color:inherit}
+.row .v{text-align:right;white-space:nowrap}
+.note{font-size:13px;color:var(--amber)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:600 13px var(--f-body);background:var(--surface);border:1px solid var(--line);color:var(--fg);padding:6px 12px;border-radius:8px;cursor:pointer}
+.btn.pri{background:var(--leaf);border-color:var(--leaf);color:var(--on-leaf)}
+.btn.warn{color:var(--tomato);border-color:var(--tomato)}
+.btn:disabled{opacity:.5;cursor:default}
+.search{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.search label{font-weight:600;font-size:14px}
+.search input,.search select{font:16px var(--f-body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);width:100%}
+.srow{display:flex;gap:8px}
+.srow select{flex:0 0 40%}
+.res{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:9px 14px;border-top:1px solid var(--line)}
+.res:first-child{border-top:0}
+.empty{color:var(--muted);padding:14px 16px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:20}
+.foot{color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:4px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.opt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.opt.win{border-color:var(--leaf);background:var(--leaf-soft)}
+.opt .k{font-size:13px;color:var(--muted)}
+.opt b{font:700 22px/1.2 var(--f-display)}
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+.tbl th,.tbl td{padding:8px 10px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+.tbl th{font-weight:600;color:var(--muted);border-top:0;background:var(--surface);position:sticky;top:0}
+.tbl td.r,.tbl th.r{text-align:right}
+.tbl td .a{display:block}
+.tbl td.w{background:var(--leaf-soft);font-weight:600}
+.tbl tr.g td{font:700 12px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+@media (prefers-reduced-motion: no-preference){.item,.res{transition:background .15s}}
+</style>
+</head><body>
+
+<div class="wrap">
+  <header>
+    <h1>Compra de la semana</h1>
+    <p class="sub" id="sub">Gandia (46702) · cargando precios…</p>
+  </header>
+  <div class="banner" id="banner" hidden></div>
+  <div class="stats" id="stats"></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-comprar" aria-selected="true" data-v="comprar">Comprar</button>
+    <button role="tab" id="tab-comp" aria-selected="false" data-v="comp">Comparativa</button>
+    <button role="tab" id="tab-lista" aria-selected="false" data-v="lista">Mi lista</button>
+    <button role="tab" id="tab-buscar" aria-selected="false" data-v="buscar">Buscar y añadir</button>
+  </nav>
+  <section id="v-comprar"><div class="empty">Cargando tu lista…</div></section>
+  <section id="v-comp" hidden></section>
+  <section id="v-lista" hidden></section>
+  <section id="v-buscar" hidden>
+    <div class="search">
+      <label for="q">Busca cualquier producto de Mercadona y Consum</label>
+      <input id="q" type="search" placeholder="Ej.: rosquilletas, pechuga de pollo, leche de avena…" autocomplete="off">
+      <div class="srow">
+        <select id="grupo" aria-label="Grupo"></select>
+        <button class="btn pri" id="addGen" type="button" disabled>Añadir para comparar</button>
+      </div>
+      <span class="a" id="qinfo">"Añadir para comparar" guarda la búsqueda y cada semana te dice dónde sale más barato. El botón + guarda ese producto concreto.</span>
+    </div>
+    <div class="card" id="results"></div>
+  </section>
+  <div class="actions" id="herr">
+    <button class="btn pri" id="share" type="button">Compartir mi lista</button>
+    <button class="btn" id="exp" type="button">Exportar lista</button>
+    <button class="btn" id="imp" type="button">Importar lista</button>
+    <input type="file" id="impf" accept=".json,application/json" hidden>
+  </div>
+  <div class="banner" id="sharebox" hidden></div>
+  <div class="foot" id="foot"></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const SUPERS = ["Mercadona", "Consum"];
+const GRUPOS = ["Frutas","Verduras","Carne","Pescado","Lácteos","Panadería","Conservas","Despensa","Bebidas","Limpieza","Otros"];
+const $ = id => document.getElementById(id);
+const eur = x => x == null ? "—" : Number(x).toFixed(2).replace(".", ",") + " €";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const toks = n => n.match(/[a-z0-9]+/g) || [];
+
+let CAT = [], FOLLETO = [], OTRAS = [], CATFECHA = "", FOLFECHA = "";
+let items = [], db = null, dbState = "loading", view = "comprar", openDetail = new Set(), confirmDel = null;
+
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 2200); }
+
+// ---------- coincidencias (igual que el programa del ordenador) ----------
+function tiene(p, t) { t = norm(t); return t.includes(" ") ? p.n.includes(t) : p.t.some(k => k.startsWith(t)); }
+function coincide(p, it) {
+  if (!(it.todas || []).every(t => tiene(p, t))) return false;
+  if ((it.alguna || []).length && !it.alguna.some(t => tiene(p, t))) return false;
+  if ((it.excluir || []).some(x => p.n.includes(norm(x)))) return false;
+  return true;
+}
+function candidatos(it) {
+  if (it.fijo) return CAT.filter(p => p.super === it.fijo.s && p.nombre === it.fijo.n);
+  const secs = it.secciones && it.secciones.length ? new Set(it.secciones) : null;
+  return CAT.filter(p => (!secs || secs.has(p.cat)) && coincide(p, it));
+}
+const cache = new Map();
+function comparar(it) {
+  const key = JSON.stringify([it.todas, it.alguna, it.excluir, it.secciones, it.fijo]);
+  if (cache.has(key)) return cache.get(key);
+  const c = candidatos(it), fm = {};
+  c.forEach(p => fm[p.fmt] = (fm[p.fmt] || 0) + 1);
+  const fmt = Object.keys(fm).sort((a, b) => fm[b] - fm[a])[0];
+  const por = {};
+  for (const s of SUPERS) {
+    const xs = c.filter(p => p.super === s && p.fmt === fmt).sort((a, b) => a.ref - b.ref);
+    if (xs.length) por[s] = xs;
+  }
+  const rank = Object.values(por).map(x => x[0]).sort((a, b) => a.ref - b.ref);
+  const r = { fmt, por, best: rank[0] || null, rank };
+  cache.set(key, r); return r;
+}
+const folletoDe = it => FOLLETO.filter(f => norm(f.producto) === norm(it.nombre));
+
+// ---------- vistas ----------
+function renderStats() {
+  const conPrecio = items.filter(i => comparar(i).best);
+  const total = conPrecio.reduce((a, i) => a + comparar(i).best.precio, 0);
+  const sitios = [...new Set(conPrecio.map(i => comparar(i).best.super))];
+  const hechos = items.filter(i => i.comprado).length;
+  $("stats").innerHTML = items.length ? `
+    <div class="stat"><b>${items.length} productos</b><span>${hechos ? hechos + " ya en el carro" : "en tu lista"}</span></div>
+    <div class="stat"><b class="num">${eur(total)}</b><span>lo más barato, 1 envase de cada</span></div>
+    <div class="stat"><b>${sitios.join(" + ") || "—"}</b><span>dónde ir esta semana</span></div>` : "";
+}
+
+function renderComprar() {
+  const el = $("v-comprar");
+  if (dbState === "loading") { el.innerHTML = `<div class="empty">Cargando tu lista…</div>`; return; }
+  if (!items.length) { el.innerHTML = `<div class="card"><div class="empty">Tu lista está vacía. Ve a <b>Buscar y añadir</b> para poner tus productos.</div></div>`; return; }
+  const porSuper = {}, sin = [];
+  for (const it of items) { const b = comparar(it).best; b ? (porSuper[b.super] ||= []).push([it, b]) : sin.push(it); }
+  let h = "";
+  for (const [s, xs] of Object.entries(porSuper)) {
+    const tot = xs.reduce((a, [, b]) => a + b.precio, 0);
+    h += `<div class="card"><h2>${esc(s)} <small>${xs.length} productos · <span class="num">${eur(tot)}</span></small></h2>` +
+      xs.map(([it, b]) => `<label class="item ${it.comprado ? "done" : ""}">
+        <input type="checkbox" class="chk" id="c-${esc(it.id)}" data-id="${esc(it.id)}" ${it.comprado ? "checked" : ""} ${db ? "" : "disabled"}>
+        <span class="t"><span class="p">${esc(it.nombre)}</span>${b.oferta ? '<span class="tag">oferta</span>' : ""}${it.cantidad ? ` <span class="a">· ${esc(it.cantidad)}</span>` : ""}<br><span class="a">${esc(b.nombre)}</span>
+        ${folletoDe(it).map(f => `<br><span class="note">Folleto ${esc(f.super)}: ${eur(f.precio)}${f.validez ? " (" + esc(f.validez) + ")" : ""}</span>`).join("")}</span>
+        <span class="pr num">${eur(b.precio)}<small>${eur(b.ref)}/${esc(b.fmt)}</small></span></label>`).join("") + `</div>`;
+  }
+  if (sin.length) h += `<div class="card"><h2>Sin precio esta semana <small>${sin.length}</small></h2>` +
+    sin.map(it => `<label class="item ${it.comprado ? "done" : ""}"><input type="checkbox" class="chk" id="c-${esc(it.id)}" data-id="${esc(it.id)}" ${it.comprado ? "checked" : ""} ${db ? "" : "disabled"}>
+      <span class="t"><span class="p">${esc(it.nombre)}</span><br><span class="a">No lo encuentro en Mercadona ni en Consum. Prueba otra búsqueda.</span></span><span></span></label>`).join("") + `</div>`;
+  if (db && items.some(i => i.comprado)) h += `<div class="actions"><button class="btn" id="desmarcar" type="button">Desmarcar todo (empezar otra compra)</button></div>`;
+  el.innerHTML = h;
+}
+
+function renderComp() {
+  const el = $("v-comp");
+  if (!items.length) { el.innerHTML = `<div class="card"><div class="empty">Añade productos para ver la comparativa.</div></div>`; return; }
+  const filas = items.map(it => ({ it, r: comparar(it) }));
+  // solo se comparan los totales con los productos que están en los dos supermercados
+  const ambos = filas.filter(f => SUPERS.every(s => f.r.por[s]));
+  const tot = s => ambos.reduce((a, f) => a + f.r.por[s][0].precio, 0);
+  const mix = ambos.reduce((a, f) => a + f.r.best.precio, 0);
+  const opciones = [...SUPERS.map(s => ({ k: "Todo en " + s, v: tot(s) })), { k: "Repartiendo (lo más barato de cada)", v: mix }];
+  const min = Math.min(...opciones.map(o => o.v)), max = Math.max(...opciones.map(o => o.v));
+  const solo = SUPERS.map(s => [s, filas.filter(f => f.r.por[s] && !SUPERS.every(x => f.r.por[x]))]).filter(([, xs]) => xs.length);
+  const nada = filas.filter(f => !f.r.best);
+  let h = `<div class="opts">${opciones.map(o => `<div class="opt ${o.v === min ? "win" : ""}"><span class="k">${esc(o.k)}</span><b class="num">${eur(o.v)}</b>
+    <span class="k">${o.v === min ? (max - min > 0.005 ? "La más barata · ahorras " + eur(max - min) : "Igual que las demás") : "+" + eur(o.v - min)}</span></div>`).join("")}</div>
+    <p class="a">Totales con los ${ambos.length} productos que hay en los dos supermercados, 1 envase de cada.${solo.map(([s, xs]) => ` Solo en ${s}: ${xs.map(f => esc(f.it.nombre)).join(", ")}.`).join("")}${nada.length ? " Sin precio: " + nada.map(f => esc(f.it.nombre)).join(", ") + "." : ""}</p>`;
+  const orden = [...filas].sort((a, b) => (GRUPOS.indexOf(a.it.grupo) + 99) % 99 - (GRUPOS.indexOf(b.it.grupo) + 99) % 99 || (a.it.orden || 0) - (b.it.orden || 0));
+  let g = null, rows = "";
+  for (const { it, r } of orden) {
+    if (it.grupo !== g) { g = it.grupo; rows += `<tr class="g"><td colspan="${SUPERS.length + 2}">${esc(g || "Otros")}</td></tr>`; }
+    const fol = folletoDe(it);
+    rows += `<tr><td><span class="p">${esc(it.nombre)}</span>${it.cantidad ? `<span class="a">${esc(it.cantidad)}</span>` : ""}</td>` +
+      SUPERS.map(s => { const p = r.por[s]?.[0]; return p ? `<td class="r num ${r.best === p ? "w" : ""}">${eur(p.precio)}<span class="a">${eur(p.ref)}/${esc(p.fmt)}</span></td>` : `<td class="r a">—</td>`; }).join("") +
+      `<td>${fol.length ? fol.map(f => `<span class="num">${esc(f.super)} ${eur(f.precio)}</span>${f.precio_antes ? `<span class="a">antes ${eur(f.precio_antes)}</span>` : ""}`).join("") : '<span class="a">—</span>'}</td></tr>`;
+  }
+  h += `<div class="tbl"><table><thead><tr><th>Producto</th>${SUPERS.map(s => `<th class="r">${s}</th>`).join("")}<th>Folleto</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="a">En verde, el más barato por kilo, litro o unidad. Las ofertas de folleto no indican el peso: compáralas en la tienda con el precio por kilo.</p>`;
+  el.innerHTML = h;
+}
+
+function renderLista() {
+  const el = $("v-lista");
+  if (!items.length) { el.innerHTML = `<div class="card"><div class="empty">Aún no hay productos. Añádelos desde <b>Buscar y añadir</b>.</div></div>`; return; }
+  const orden = [...items].sort((a, b) => (GRUPOS.indexOf(a.grupo) + 99) % 99 - (GRUPOS.indexOf(b.grupo) + 99) % 99 || (a.orden || 0) - (b.orden || 0));
+  let g = null, h = "";
+  for (const it of orden) {
+    if (it.grupo !== g) { g = it.grupo; h += `<div class="grp">${esc(g || "Otros")}</div>`; }
+    const r = comparar(it), abierto = openDetail.has(it.id);
+    const filas = [];
+    for (const s of SUPERS) {
+      const xs = r.por[s]; if (!xs) { filas.push(`<div class="row"><span class="s">${s}</span><span class="a">No encontrado</span><span></span></div>`); continue; }
+      (abierto ? xs.slice(0, 6) : xs.slice(0, 1)).forEach((p, k) => filas.push(`<div class="row ${r.best === p ? "best" : ""}"><span class="s">${k ? "" : s}</span>
+        <span class="a"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.nombre)}</a>${p.oferta ? '<span class="tag">oferta</span>' : ""}${p.antes ? " · antes " + eur(p.antes) : ""}</span>
+        <span class="v num">${eur(p.precio)}<br><span class="a">${eur(p.ref)}/${esc(p.fmt)}</span></span></div>`));
+    }
+    folletoDe(it).forEach(f => filas.push(`<div class="row"><span class="s">${esc(f.super)}</span><span class="a">${esc(f.articulo)}<span class="tag">folleto</span>${f.validez ? " · " + esc(f.validez) : ""}</span><span class="v num">${eur(f.precio)}</span></div>`));
+    const nAlt = Object.values(r.por).reduce((a, x) => a + x.length, 0);
+    h += `<div class="prod"><div class="head"><h3>${esc(it.nombre)}</h3><span class="a">${esc(it.cantidad || "")}${it.fijo ? ' <span class="tag s">producto fijo</span>' : ""}</span></div>
+      ${filas.join("")}${it.nota ? `<div class="note">${esc(it.nota)}</div>` : ""}
+      <div class="actions">${nAlt > 2 && !it.fijo ? `<button class="btn" data-ver="${esc(it.id)}" type="button">${abierto ? "Ver menos" : "Ver más opciones (" + nAlt + ")"}</button>` : ""}
+      ${db ? `<button class="btn warn" data-del="${esc(it.id)}" type="button">${confirmDel === it.id ? "Toca otra vez para quitar" : "Quitar"}</button>` : ""}</div></div>`;
+  }
+  el.innerHTML = h;
+}
+
+function buscar(q) {
+  const ws = toks(norm(q)); if (!ws.length) return [];
+  const xs = CAT.filter(p => ws.every(w => p.t.some(k => k.startsWith(w))));
+  const fm = {}; xs.forEach(p => fm[p.fmt] = (fm[p.fmt] || 0) + 1);
+  return xs.sort((a, b) => (fm[b.fmt] - fm[a.fmt]) || a.ref - b.ref).slice(0, 80);
+}
+function renderBuscar() {
+  const q = $("q").value.trim(), el = $("results");
+  $("addGen").disabled = !q || !db;
+  $("addGen").textContent = q ? `Añadir «${q.length > 18 ? q.slice(0, 18) + "…" : q}» para comparar` : "Añadir para comparar";
+  if (!q) { el.innerHTML = `<div class="empty">Escribe para buscar entre ${CAT.length.toLocaleString("es-ES")} productos.</div>`; return; }
+  const rs = buscar(q);
+  el.innerHTML = rs.length ? rs.map((p, i) => `<div class="res"><span class="t"><span class="p">${esc(p.nombre)}</span>${p.oferta ? '<span class="tag">oferta</span>' : ""}<br><span class="a">${p.super} · ${esc(p.cat)}</span></span>
+      <span class="pr num">${eur(p.precio)}<small>${eur(p.ref)}/${esc(p.fmt)}</small></span>
+      <button class="btn pri" data-fijo="${i}" type="button" aria-label="Añadir ${esc(p.nombre)}" ${db ? "" : "disabled"}>+</button></div>`).join("")
+    : `<div class="empty">No encuentro «${esc(q)}». Prueba con menos palabras o sin la marca.</div>`;
+  renderBuscar.last = rs;
+}
+
+function renderAll() { cache.clear(); renderStats(); renderComprar(); renderComp(); renderLista(); if (view === "buscar") renderBuscar(); }
+
+// ---------- acciones ----------
+async function nuevo(doc) {
+  if (!db) return;
+  try { await db.collection("lista").add({ comprado: false, orden: Date.now(), cantidad: "", ...doc }); toast("Añadido a tu lista"); }
+  catch (e) { toast(e.code === "quota_exceeded" ? "La lista está llena: quita algún producto" : "No se ha podido guardar. Inténtalo otra vez."); }
+}
+$("addGen").onclick = () => {
+  const q = $("q").value.trim(); if (!q) return;
+  const nombre = q.charAt(0).toUpperCase() + q.slice(1);
+  nuevo({ nombre, grupo: $("grupo").value, todas: toks(norm(q)), alguna: [], excluir: [], secciones: [], fijo: null });
+};
+$("results").addEventListener("click", e => {
+  const b = e.target.closest("[data-fijo]"); if (!b) return;
+  const p = renderBuscar.last[+b.dataset.fijo];
+  nuevo({ nombre: p.nombre.replace(/\s*\(.*\)$/, ""), grupo: $("grupo").value, todas: [], alguna: [], excluir: [], secciones: [], fijo: { s: p.super, n: p.nombre } });
+});
+let tq; $("q").addEventListener("input", () => { clearTimeout(tq); tq = setTimeout(renderBuscar, 150); });
+$("grupo").innerHTML = GRUPOS.map(g => `<option>${g}</option>`).join("");
+$("grupo").value = "Otros";
+
+$("v-comprar").addEventListener("change", async e => {
+  const c = e.target.closest(".chk"); if (!c || !db) return;
+  c.closest(".item").classList.toggle("done", c.checked);
+  try { await db.collection("lista").doc(c.dataset.id).update({ comprado: c.checked }); } catch (err) { toast("No se ha podido guardar la marca"); }
+});
+$("v-comprar").addEventListener("click", async e => {
+  if (!e.target.closest("#desmarcar")) return;
+  for (const it of items.filter(i => i.comprado)) { try { await db.collection("lista").doc(it.id).update({ comprado: false }); } catch (err) {} }
+  toast("Lista lista para otra compra");
+});
+$("v-lista").addEventListener("click", async e => {
+  const v = e.target.closest("[data-ver]"), d = e.target.closest("[data-del]");
+  if (v) { const id = v.dataset.ver; openDetail.has(id) ? openDetail.delete(id) : openDetail.add(id); renderLista(); }
+  if (d) {
+    const id = d.dataset.del;
+    if (confirmDel !== id) { confirmDel = id; renderLista(); return; }
+    confirmDel = null;
+    try { await db.collection("lista").doc(id).delete(); toast("Quitado de la lista"); } catch (err) { toast("No se ha podido quitar"); }
+  }
+});
+document.querySelector(".tabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; view = b.dataset.v;
+  document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+  ["comprar", "comp", "lista", "buscar"].forEach(v => $("v-" + v).hidden = v !== view);
+  if (view === "buscar") { renderBuscar(); $("q").focus(); }
+});
+
+// ---------- arranque ----------
+async function cargarCatalogo() {
+  const r = await fetch("catalogo.json?v=" + Date.now()); const d = await r.json();
+  CAT = d.p.map(p => { const nombre = p[1], n = norm(nombre);
+    return { super: SUPERS[p[0]], nombre, n, t: toks(n), precio: p[2], ref: p[3], fmt: p[4], oferta: !!p[5], antes: p[6], cat: d.cats[p[7]],
+      url: p[0] === 0 ? "https://tienda.mercadona.es/product/" + p[8] : "https://tienda.consum.es/es/p/" + p[8] }; });
+  FOLLETO = d.folleto || []; OTRAS = d.otras || []; CATFECHA = d.fecha; FOLFECHA = d.folleto_fecha || "";
+  const f = s => s ? s.split("-").reverse().join("/") : "";
+  $("sub").textContent = `Gandia (46702) · precios del ${f(CATFECHA)}` + (FOLFECHA ? ` · folletos del ${f(FOLFECHA)}` : "");
+  $("foot").innerHTML = `<span>Mercadona y Consum: precio de su tienda online. Lidl, Aldi, Carrefour y Dia no venden por internet en Gandia: salen sus ofertas de folleto.</span>
+    ${OTRAS.map(o => `<span>Otra oferta · ${esc(o.super)}: ${esc(o.texto)}</span>`).join("")}
+    <span>Se compara el precio por kilo, litro o unidad. Lo que añades o marcas se guarda en este móvil. Para pasar la lista a otro móvil usa «Compartir mi lista».</span>`;
+}
+
+const LS = "compra-lista-v1";
+let BASE = [];
+function persist() { try { localStorage.setItem(LS, JSON.stringify(items)); } catch (e) {} renderAll(); }
+const nid = () => "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function makeLocalDb() {
+  const col = {
+    add: async d => { const id = nid(); items.push({ id, ...d }); persist(); return { id }; },
+    doc: id => ({ update: async patch => { const it = items.find(i => i.id === id); if (it) Object.assign(it, patch); persist(); },
+                  delete: async () => { items = items.filter(i => i.id !== id); persist(); } })
+  };
+  return { collection: () => col };
+}
+const limpio = it => { const { id, comprado, ...r } = it; return r; };
+function fusionar(lista) {   // añade lo que no está (por nombre), no borra nada
+  let n = 0;
+  for (const it of lista) {
+    if (!it || !it.nombre) continue;
+    if (items.some(x => norm(x.nombre) === norm(it.nombre))) continue;
+    items.push({ ...it, id: nid(), comprado: false }); n++;
+  }
+  persist(); return n;
+}
+// enlace para compartir: los productos de la lista base van solo por nombre
+const b64e = str => btoa(unescape(encodeURIComponent(str))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const b64d = str => decodeURIComponent(escape(atob(str.replace(/-/g, "+").replace(/_/g, "/"))));
+function enlace() {
+  const enc = items.map(it => { const b = BASE.find(p => p.nombre === it.nombre && !it.fijo);
+    return b && (it.cantidad || "") === (b.cantidad || "") ? it.nombre : limpio(it); });
+  return location.href.split("#")[0] + "#l=" + b64e(JSON.stringify(enc));
+}
+function leerEnlace() {
+  const m = location.hash.match(/^#l=(.+)$/); if (!m) return null;
+  try { return JSON.parse(b64d(m[1])).map(x => typeof x === "string" ? (BASE.find(p => p.nombre === x) || { nombre: x, grupo: "Otros", todas: toks(norm(x)) }) : x); }
+  catch (e) { return null; }
+}
+$("share").onclick = async () => {
+  const url = enlace(), box = $("sharebox");
+  try { if (navigator.share) { await navigator.share({ title: "Lista de la compra", url }); return; } } catch (e) { if (e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(url); toast("Enlace copiado: pégalo en WhatsApp"); }
+  catch (e) { box.innerHTML = "Copia este enlace y envíalo:<br><input id='shareurl' readonly style='width:100%;font:14px var(--f-body);padding:8px;margin-top:6px' value='" + esc(url) + "'>"; box.hidden = false; $("shareurl").select(); }
+};
+$("exp").onclick = () => {
+  const blob = new Blob([JSON.stringify({ app: "compra-semanal", fecha: new Date().toISOString().slice(0, 10), productos: items.map(limpio) }, null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "mi_lista_compra.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+$("imp").onclick = () => $("impf").click();
+$("impf").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const d = JSON.parse(await f.text()); const n = fusionar(d.productos || d); toast(n ? `Añadidos ${n} productos` : "No había productos nuevos"); }
+  catch (err) { toast("Ese archivo no es una lista de la compra"); }
+  e.target.value = "";
+};
+
+async function conectar() {
+  try { const r = await fetch("productos.json?v=" + Date.now()); BASE = (await r.json()).productos; } catch (e) {}
+  db = makeLocalDb();
+  let guardada = null; try { guardada = JSON.parse(localStorage.getItem(LS)); } catch (e) {}
+  items = Array.isArray(guardada) ? guardada : BASE.map((p, i) => ({ id: "base" + i, ...p, comprado: false }));
+  dbState = "ready";
+  const compartida = leerEnlace();
+  if (compartida) {
+    history.replaceState(null, "", location.pathname);
+    const box = $("banner");
+    box.innerHTML = `Te han pasado una lista con ${compartida.length} productos. <button class="btn pri" id="usar" type="button">Usar esa lista</button> <button class="btn" id="juntar" type="button">Juntarla con la mía</button>`;
+    box.hidden = false;
+    $("usar").onclick = () => { items = compartida.map(x => ({ ...x, id: nid(), comprado: false })); persist(); box.hidden = true; toast("Lista cargada"); };
+    $("juntar").onclick = () => { const n = fusionar(compartida); box.hidden = true; toast(`Añadidos ${n} productos`); };
+  }
+  renderAll();
+}
+
+(async () => {
+  try { await cargarCatalogo(); } catch (e) { $("sub").textContent = "No se han podido cargar los precios. Recarga la página."; }
+  renderAll();
+  conectar();
+})();
+</script>
+</body></html>

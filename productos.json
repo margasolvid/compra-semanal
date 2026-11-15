@@ -1,0 +1,861 @@
+{
+ "_ayuda": "Lista de la compra. todas = palabras que deben salir en el nombre; alguna = basta una; excluir = descarta; secciones = secciones del súper donde buscar; fijo = producto concreto elegido en el buscador. Se sincroniza con la página del móvil.",
+ "codigo_postal": "46702",
+ "supermercados": [
+  "Mercadona",
+  "Consum",
+  "Lidl",
+  "Aldi",
+  "Carrefour",
+  "Dia"
+ ],
+ "productos": [
+  {
+   "grupo": "Frutas",
+   "nombre": "Kiwi",
+   "cantidad": "1 kg",
+   "todas": [
+    "kiwi"
+   ],
+   "excluir": [
+    "zumo",
+    "deshidrat",
+    "yogur",
+    "smoothie",
+    "bebida"
+   ],
+   "secciones": [
+    "Fruta",
+    "Fruta de temporada",
+    "Manzana, pera y uva",
+    "Cítricos",
+    "Plátano y banana",
+    "Fruta tropical",
+    "Otras frutas",
+    "Frutos rojos"
+   ]
+  },
+  {
+   "grupo": "Frutas",
+   "nombre": "Plátano de Canarias",
+   "cantidad": "1 kg",
+   "todas": [
+    "platano",
+    "canari"
+   ],
+   "excluir": [
+    "chips",
+    "frito",
+    "batido"
+   ],
+   "secciones": [
+    "Fruta",
+    "Fruta de temporada",
+    "Manzana, pera y uva",
+    "Cítricos",
+    "Plátano y banana",
+    "Fruta tropical",
+    "Otras frutas",
+    "Frutos rojos"
+   ]
+  },
+  {
+   "grupo": "Frutas",
+   "nombre": "Pomelo",
+   "cantidad": "1 kg",
+   "todas": [
+    "pomelo"
+   ],
+   "excluir": [
+    "zumo",
+    "refresco",
+    "bebida"
+   ],
+   "secciones": [
+    "Fruta",
+    "Fruta de temporada",
+    "Manzana, pera y uva",
+    "Cítricos",
+    "Plátano y banana",
+    "Fruta tropical",
+    "Otras frutas",
+    "Frutos rojos"
+   ]
+  },
+  {
+   "grupo": "Frutas",
+   "nombre": "Manzana",
+   "cantidad": "1 kg",
+   "todas": [
+    "manzana"
+   ],
+   "excluir": [
+    "zumo",
+    "compota",
+    "pure",
+    "tarta",
+    "sidra",
+    "vinagre",
+    "chips",
+    "deshidrat",
+    "yogur",
+    "bebida",
+    "smoothie",
+    "nectar",
+    "rodajas",
+    "troceada"
+   ],
+   "secciones": [
+    "Fruta",
+    "Fruta de temporada",
+    "Manzana, pera y uva",
+    "Cítricos",
+    "Plátano y banana",
+    "Fruta tropical",
+    "Otras frutas",
+    "Frutos rojos"
+   ]
+  },
+  {
+   "grupo": "Frutas",
+   "nombre": "Pera",
+   "cantidad": "1 kg",
+   "todas": [
+    "pera"
+   ],
+   "excluir": [
+    "zumo",
+    "conserva",
+    "almibar",
+    "yogur",
+    "nectar",
+    "compota",
+    "pure",
+    "tomate"
+   ],
+   "secciones": [
+    "Fruta",
+    "Fruta de temporada",
+    "Manzana, pera y uva",
+    "Cítricos",
+    "Plátano y banana",
+    "Fruta tropical",
+    "Otras frutas",
+    "Frutos rojos"
+   ]
+  },
+  {
+   "grupo": "Frutas",
+   "nombre": "Uva",
+   "cantidad": "500 g",
+   "todas": [
+    "uva"
+   ],
+   "excluir": [
+    "pasa",
+    "zumo",
+    "mosto",
+    "vino",
+    "suelta de nochevieja"
+   ],
+   "secciones": [
+    "Fruta",
+    "Fruta de temporada",
+    "Manzana, pera y uva",
+    "Cítricos",
+    "Plátano y banana",
+    "Fruta tropical",
+    "Otras frutas",
+    "Frutos rojos",
+    ""
+   ]
+  },
+  {
+   "grupo": "Frutas",
+   "nombre": "Aguacate",
+   "cantidad": "2-3 ud",
+   "todas": [
+    "aguacate"
+   ],
+   "excluir": [
+    "guacamole",
+    "crema",
+    "salsa",
+    "aceite"
+   ],
+   "secciones": [
+    "Fruta",
+    "Fruta de temporada",
+    "Manzana, pera y uva",
+    "Cítricos",
+    "Plátano y banana",
+    "Fruta tropical",
+    "Otras frutas",
+    "Frutos rojos"
+   ]
+  },
+  {
+   "grupo": "Verduras",
+   "nombre": "Tomate cherry",
+   "cantidad": "250-500 g",
+   "todas": [
+    "tomate",
+    "cherry"
+   ],
+   "excluir": [
+    "seco",
+    "salsa",
+    "conserva",
+    "frito"
+   ],
+   "secciones": [
+    "Verdura",
+    "Zanahorias y otras raíces",
+    "Tomates",
+    "Patatas",
+    "Cebollas, ajos y puerros",
+    "Brócoli, col y coliflor",
+    "Judía verde",
+    "Guisantes, judías y habas",
+    "Otras verduras",
+    "Setas y champiñones",
+    "Champiñones y setas",
+    "Alcachofa",
+    "Espinacas,coles y alcachofas",
+    "Otros vegetales"
+   ]
+  },
+  {
+   "grupo": "Verduras",
+   "nombre": "Patatas",
+   "cantidad": "2-3 kg",
+   "todas": [
+    "patata"
+   ],
+   "excluir": [
+    "frita",
+    "chips",
+    "snack",
+    "congel",
+    "prefrita",
+    "tortilla",
+    "pure",
+    "asar en bolsa",
+    "microondas",
+    "gajo",
+    "dado",
+    "baston",
+    "pelada"
+   ],
+   "secciones": [
+    "Verdura",
+    "Zanahorias y otras raíces",
+    "Tomates",
+    "Patatas",
+    "Cebollas, ajos y puerros",
+    "Brócoli, col y coliflor",
+    "Judía verde",
+    "Guisantes, judías y habas",
+    "Otras verduras",
+    "Setas y champiñones",
+    "Champiñones y setas",
+    "Alcachofa",
+    "Espinacas,coles y alcachofas",
+    "Otros vegetales"
+   ]
+  },
+  {
+   "grupo": "Verduras",
+   "nombre": "Cebollas",
+   "cantidad": "1-2 kg",
+   "todas": [
+    "cebolla"
+   ],
+   "excluir": [
+    "frita",
+    "crujiente",
+    "caramel",
+    "polvo",
+    "deshidrat",
+    "sopa",
+    "cebollino",
+    "pochada",
+    "troceada"
+   ],
+   "secciones": [
+    "Verdura",
+    "Zanahorias y otras raíces",
+    "Tomates",
+    "Patatas",
+    "Cebollas, ajos y puerros",
+    "Brócoli, col y coliflor",
+    "Judía verde",
+    "Guisantes, judías y habas",
+    "Otras verduras",
+    "Setas y champiñones",
+    "Champiñones y setas",
+    "Alcachofa",
+    "Espinacas,coles y alcachofas",
+    "Otros vegetales"
+   ]
+  },
+  {
+   "grupo": "Verduras",
+   "nombre": "Canónigos",
+   "cantidad": "1 bolsa",
+   "todas": [
+    "canonigo"
+   ],
+   "excluir": [],
+   "secciones": [
+    "Lechuga y ensalada preparada",
+    "Lechuga y endibias",
+    "Ensaladas y brotes"
+   ]
+  },
+  {
+   "grupo": "Verduras",
+   "nombre": "Zanahorias",
+   "cantidad": "1 kg",
+   "todas": [
+    "zanahoria"
+   ],
+   "excluir": [
+    "zumo",
+    "crema",
+    "pure",
+    "tarta",
+    "rallada",
+    "baston"
+   ],
+   "secciones": [
+    "Verdura",
+    "Zanahorias y otras raíces",
+    "Tomates",
+    "Patatas",
+    "Cebollas, ajos y puerros",
+    "Brócoli, col y coliflor",
+    "Judía verde",
+    "Guisantes, judías y habas",
+    "Otras verduras",
+    "Setas y champiñones",
+    "Champiñones y setas",
+    "Alcachofa",
+    "Espinacas,coles y alcachofas",
+    "Otros vegetales"
+   ]
+  },
+  {
+   "grupo": "Verduras",
+   "nombre": "Coles de Bruselas",
+   "cantidad": "500 g",
+   "todas": [
+    "bruselas"
+   ],
+   "excluir": [
+    "congel"
+   ],
+   "secciones": [
+    "Verdura",
+    "Zanahorias y otras raíces",
+    "Tomates",
+    "Patatas",
+    "Cebollas, ajos y puerros",
+    "Brócoli, col y coliflor",
+    "Judía verde",
+    "Guisantes, judías y habas",
+    "Otras verduras",
+    "Setas y champiñones",
+    "Champiñones y setas",
+    "Alcachofa",
+    "Espinacas,coles y alcachofas",
+    "Otros vegetales"
+   ]
+  },
+  {
+   "grupo": "Verduras",
+   "nombre": "Alcachofas",
+   "cantidad": "1 kg",
+   "todas": [
+    "alcachofa"
+   ],
+   "excluir": [
+    "crema",
+    "conserva",
+    "corazon",
+    "aceite",
+    "congel",
+    "lata",
+    "tarro",
+    "frasco",
+    "troceada",
+    "tempura",
+    "rebozad"
+   ],
+   "secciones": [
+    "Verdura",
+    "Zanahorias y otras raíces",
+    "Tomates",
+    "Patatas",
+    "Cebollas, ajos y puerros",
+    "Brócoli, col y coliflor",
+    "Judía verde",
+    "Guisantes, judías y habas",
+    "Otras verduras",
+    "Setas y champiñones",
+    "Champiñones y setas",
+    "Alcachofa",
+    "Espinacas,coles y alcachofas",
+    "Otros vegetales"
+   ]
+  },
+  {
+   "grupo": "Verduras",
+   "nombre": "Champiñones",
+   "cantidad": "250-500 g",
+   "todas": [
+    "champinon"
+   ],
+   "excluir": [
+    "salsa",
+    "crema",
+    "conserva",
+    "lata",
+    "frasco",
+    "tarro",
+    "congel",
+    "ajillo",
+    "pizza",
+    "croqueta"
+   ],
+   "secciones": [
+    "Verdura",
+    "Zanahorias y otras raíces",
+    "Tomates",
+    "Patatas",
+    "Cebollas, ajos y puerros",
+    "Brócoli, col y coliflor",
+    "Judía verde",
+    "Guisantes, judías y habas",
+    "Otras verduras",
+    "Setas y champiñones",
+    "Champiñones y setas",
+    "Alcachofa",
+    "Espinacas,coles y alcachofas",
+    "Otros vegetales"
+   ]
+  },
+  {
+   "grupo": "Verduras",
+   "nombre": "Setas",
+   "cantidad": "250 g",
+   "todas": [
+    "seta"
+   ],
+   "excluir": [
+    "crema",
+    "salsa",
+    "pate",
+    "risotto",
+    "conserva",
+    "congel",
+    "croqueta",
+    "deshidrat"
+   ],
+   "secciones": [
+    "Verdura",
+    "Zanahorias y otras raíces",
+    "Tomates",
+    "Patatas",
+    "Cebollas, ajos y puerros",
+    "Brócoli, col y coliflor",
+    "Judía verde",
+    "Guisantes, judías y habas",
+    "Otras verduras",
+    "Setas y champiñones",
+    "Champiñones y setas",
+    "Alcachofa",
+    "Espinacas,coles y alcachofas",
+    "Otros vegetales"
+   ]
+  },
+  {
+   "grupo": "Verduras",
+   "nombre": "Coliflor",
+   "cantidad": "1 ud",
+   "todas": [
+    "coliflor"
+   ],
+   "excluir": [
+    "crema",
+    "pure",
+    "congel",
+    "arroz de"
+   ],
+   "secciones": [
+    "Verdura",
+    "Zanahorias y otras raíces",
+    "Tomates",
+    "Patatas",
+    "Cebollas, ajos y puerros",
+    "Brócoli, col y coliflor",
+    "Judía verde",
+    "Guisantes, judías y habas",
+    "Otras verduras",
+    "Setas y champiñones",
+    "Champiñones y setas",
+    "Alcachofa",
+    "Espinacas,coles y alcachofas",
+    "Otros vegetales"
+   ]
+  },
+  {
+   "grupo": "Verduras",
+   "nombre": "Judías verdes",
+   "cantidad": "500 g",
+   "todas": [
+    "verde"
+   ],
+   "alguna": [
+    "judia",
+    "bobi",
+    "habichuela",
+    "perona"
+   ],
+   "excluir": [
+    "conserva",
+    "congel",
+    "lata",
+    "tarro",
+    "frasco"
+   ],
+   "secciones": [
+    "Verdura",
+    "Zanahorias y otras raíces",
+    "Tomates",
+    "Patatas",
+    "Cebollas, ajos y puerros",
+    "Brócoli, col y coliflor",
+    "Judía verde",
+    "Guisantes, judías y habas",
+    "Otras verduras",
+    "Setas y champiñones",
+    "Champiñones y setas",
+    "Alcachofa",
+    "Espinacas,coles y alcachofas",
+    "Otros vegetales"
+   ]
+  },
+  {
+   "grupo": "Verduras",
+   "nombre": "Lechuga",
+   "cantidad": "1 ud",
+   "todas": [
+    "lechuga"
+   ],
+   "excluir": [
+    "iceberg",
+    "ensalada",
+    "mezcla",
+    "brote"
+   ],
+   "secciones": [
+    "Lechuga y ensalada preparada",
+    "Lechuga y endibias",
+    "Ensaladas y brotes"
+   ]
+  },
+  {
+   "grupo": "Verduras",
+   "nombre": "Lechuga iceberg",
+   "cantidad": "1 ud",
+   "todas": [
+    "iceberg"
+   ],
+   "excluir": [
+    "ensalada",
+    "mezcla",
+    "brote"
+   ],
+   "secciones": [
+    "Lechuga y ensalada preparada",
+    "Lechuga y endibias",
+    "Ensaladas y brotes"
+   ]
+  },
+  {
+   "grupo": "Lácteos",
+   "nombre": "Yogures vegetales",
+   "cantidad": "1 pack",
+   "alguna": [
+    "vegetal",
+    "soja",
+    "avena",
+    "almendra"
+   ],
+   "todas": [],
+   "excluir": [
+    "bebida",
+    "leche",
+    "natillas",
+    "flan",
+    "batido",
+    "chocolate a la taza",
+    "sabor coco",
+    "sabor"
+   ],
+   "secciones": [
+    "Postres de soja",
+    "Yogur vegetal"
+   ]
+  },
+  {
+   "grupo": "Lácteos",
+   "nombre": "Yogur Danone",
+   "cantidad": "1 pack",
+   "todas": [
+    "danone"
+   ],
+   "excluir": [
+    "natillas",
+    "flan",
+    "petit",
+    "danonino",
+    "actimel",
+    "postre",
+    "mousse",
+    "copa"
+   ],
+   "secciones": [
+    "Yogures desnatados",
+    "Yogures griegos",
+    "Yogures líquidos",
+    "Yogures naturales y sabores",
+    "Bífidus",
+    "Yogur sabores",
+    "Yogur natural y azucarado",
+    "Yogur desnatado",
+    "Yogures",
+    "Yogur especial salud",
+    "Yogur griego",
+    "Yogur enriquecido",
+    "Yogur proteinas",
+    "Yogur líquido"
+   ]
+  },
+  {
+   "grupo": "Conservas",
+   "nombre": "Garbanzos cocidos",
+   "cantidad": "1-2 botes",
+   "todas": [
+    "garbanzo",
+    "cocid"
+   ],
+   "excluir": [
+    "hummus",
+    "guiso",
+    "con chorizo",
+    "espinaca",
+    "potaje"
+   ],
+   "secciones": [
+    "Legumbres",
+    "Garbanzos cocidos"
+   ]
+  },
+  {
+   "grupo": "Conservas",
+   "nombre": "Judías blancas cocidas",
+   "cantidad": "1-2 botes",
+   "todas": [
+    "blanc",
+    "cocid"
+   ],
+   "alguna": [
+    "judia",
+    "alubia"
+   ],
+   "excluir": [
+    "guiso",
+    "con chorizo",
+    "fabada",
+    "estofad"
+   ],
+   "secciones": [
+    "Legumbres",
+    "Alubias cocidas"
+   ]
+  },
+  {
+   "grupo": "Conservas",
+   "nombre": "Atún en lata",
+   "cantidad": "1 pack",
+   "todas": [
+    "atun"
+   ],
+   "excluir": [
+    "ensalada",
+    "pate",
+    "empanad",
+    "congel",
+    "fresco",
+    "pizza",
+    "crema",
+    "salsa",
+    "pimiento",
+    "tomate"
+   ],
+   "secciones": [
+    "Atún y otras conservas de pescado",
+    "Atún y bonito"
+   ]
+  },
+  {
+   "grupo": "Conservas",
+   "nombre": "Mejillones en lata",
+   "cantidad": "1-2 latas",
+   "todas": [
+    "mejillon"
+   ],
+   "excluir": [
+    "congel",
+    "vivo",
+    "malla",
+    "fresco",
+    "media concha",
+    "pate"
+   ],
+   "secciones": [
+    "Berberechos y mejillones",
+    "Mejillones"
+   ]
+  },
+  {
+   "grupo": "Conservas",
+   "nombre": "Piña natural en su jugo (lata)",
+   "cantidad": "1 lata",
+   "todas": [
+    "pina"
+   ],
+   "alguna": [
+    "jugo",
+    "natural"
+   ],
+   "excluir": [
+    "zumo",
+    "nectar",
+    "yogur",
+    "deshidrat",
+    "almibar",
+    "refresco"
+   ],
+   "secciones": [
+    "Conservas de verdura y frutas",
+    "Frutas en almíbar y en su jugo"
+   ]
+  },
+  {
+   "grupo": "Despensa",
+   "nombre": "Arroz",
+   "cantidad": "1 kg",
+   "todas": [
+    "arroz"
+   ],
+   "excluir": [
+    "vaso",
+    "microondas",
+    "tortita",
+    "bebida",
+    "leche",
+    "hinchado",
+    "preparado",
+    "con verduras",
+    "tres delicias",
+    "cubierto",
+    "chocolate"
+   ],
+   "secciones": [
+    "Arroz",
+    "Arroz Redondo",
+    "Arroz especial",
+    "Arroz largo y vaporizado",
+    "Arroz basmati",
+    "Arroz bomba",
+    "Arroz integral"
+   ]
+  },
+  {
+   "grupo": "Despensa",
+   "nombre": "Fideos",
+   "cantidad": "500 g",
+   "todas": [
+    "fideo"
+   ],
+   "excluir": [
+    "oriental",
+    "sopa",
+    "yakisoba",
+    "instant",
+    "ramen",
+    "arroz",
+    "vaso",
+    "caldo",
+    "udon",
+    "soba",
+    "noodle",
+    "wok"
+   ],
+   "secciones": [
+    "Pasta y fideos",
+    "Fideos y sopas"
+   ]
+  },
+  {
+   "grupo": "Despensa",
+   "nombre": "Macarrones",
+   "cantidad": "500 g",
+   "todas": [
+    "macarron"
+   ],
+   "excluir": [
+    "queso",
+    "preparado",
+    "gratinad",
+    "bolonesa",
+    "tomate y"
+   ],
+   "secciones": [
+    "Pasta y fideos",
+    "Macarrones, espaguetis y tallarines",
+    "Pasta italiana"
+   ]
+  },
+  {
+   "grupo": "Despensa",
+   "nombre": "Cápsulas de café",
+   "cantidad": "1 caja",
+   "todas": [
+    "capsula"
+   ],
+   "excluir": [
+    "te verde",
+    "te negro",
+    "te rojo",
+    "infusion",
+    "chocolate",
+    "leche",
+    "cappuccino",
+    "latte",
+    "cortado",
+    "descafeinado"
+   ],
+   "nota": "Dime qué cafetera tienes (Nespresso, Dolce Gusto, Tassimo...) y filtro por compatibles.",
+   "secciones": [
+    "Café cápsula y monodosis",
+    "Cápsulas sistema Dolce Gusto",
+    "Cápsulas sistema Nespresso",
+    "Cápsulas otros sistemas"
+   ]
+  }
+ ]
+}
