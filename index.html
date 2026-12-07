@@ -122,7 +122,7 @@ section{display:flex;flex-direction:column;gap:12px}
   <section id="v-lista" hidden></section>
   <section id="v-buscar" hidden>
     <div class="search">
-      <label for="q">Busca cualquier producto de Mercadona y Consum</label>
+      <label for="q">Busca cualquier producto de Mercadona y Consum, o las ofertas de Lidl</label>
       <input id="q" type="search" placeholder="Ej.: rosquilletas, pechuga de pollo, leche de avena…" autocomplete="off">
       <div class="srow">
         <select id="grupo" aria-label="Grupo"></select>
@@ -144,7 +144,8 @@ section{display:flex;flex-direction:column;gap:12px}
 <div class="toast" id="toast" hidden></div>
 
 <script>
-const SUPERS = ["Mercadona", "Consum"];
+const SUPERS = ["Mercadona", "Consum", "Lidl"];
+const TOT = ["Mercadona", "Consum"];   // Lidl solo publica sus ofertas de la semana: no entra en los totales
 const GRUPOS = ["Frutas","Verduras","Carne","Pescado","Lácteos","Panadería","Conservas","Despensa","Bebidas","Limpieza","Otros"];
 const $ = id => document.getElementById(id);
 const eur = x => x == null ? "—" : Number(x).toFixed(2).replace(".", ",") + " €";
@@ -165,10 +166,12 @@ function coincide(p, it) {
   if ((it.excluir || []).some(x => p.n.includes(norm(x)))) return false;
   return true;
 }
+// en Lidl no valen las secciones de Mercadona/Consum: el artículo tiene que llevar la palabra principal («Yogures vegetales» -> yogur)
+const claveLidl = n => ((norm(n).match(/[a-z]+/g) || []).find(w => w.length >= 3) || "").slice(0, 5);
 function candidatos(it) {
   if (it.fijo) return CAT.filter(p => p.super === it.fijo.s && p.nombre === it.fijo.n);
   const secs = it.secciones && it.secciones.length ? new Set(it.secciones) : null;
-  return CAT.filter(p => (!secs || secs.has(p.cat)) && coincide(p, it));
+  return CAT.filter(p => coincide(p, it) && (p.super !== "Lidl" ? (!secs || secs.has(p.cat)) : p.n.includes(claveLidl(it.nombre))));
 }
 const cache = new Map();
 function comparar(it) {
@@ -218,7 +221,7 @@ function renderComprar() {
   }
   if (sin.length) h += `<div class="card"><h2>Sin precio esta semana <small>${sin.length}</small></h2>` +
     sin.map(it => `<label class="item ${it.comprado ? "done" : ""}"><input type="checkbox" class="chk" id="c-${esc(it.id)}" data-id="${esc(it.id)}" ${it.comprado ? "checked" : ""} ${db ? "" : "disabled"}>
-      <span class="t"><span class="p">${esc(it.nombre)}</span><br><span class="a">No lo encuentro en Mercadona ni en Consum. Prueba otra búsqueda.</span></span><span></span></label>`).join("") + `</div>`;
+      <span class="t"><span class="p">${esc(it.nombre)}</span><br><span class="a">No lo encuentro en Mercadona, Consum ni en las ofertas de Lidl. Prueba otra búsqueda.</span></span><span></span></label>`).join("") + `</div>`;
   if (db && items.some(i => i.comprado)) h += `<div class="actions"><button class="btn" id="desmarcar" type="button">Desmarcar todo (empezar otra compra)</button></div>`;
   el.innerHTML = h;
 }
@@ -228,16 +231,16 @@ function renderComp() {
   if (!items.length) { el.innerHTML = `<div class="card"><div class="empty">Añade productos para ver la comparativa.</div></div>`; return; }
   const filas = items.map(it => ({ it, r: comparar(it) }));
   // solo se comparan los totales con los productos que están en los dos supermercados
-  const ambos = filas.filter(f => SUPERS.every(s => f.r.por[s]));
+  const ambos = filas.filter(f => TOT.every(s => f.r.por[s]));
   const tot = s => ambos.reduce((a, f) => a + f.r.por[s][0].precio, 0);
-  const mix = ambos.reduce((a, f) => a + f.r.best.precio, 0);
-  const opciones = [...SUPERS.map(s => ({ k: "Todo en " + s, v: tot(s) })), { k: "Repartiendo (lo más barato de cada)", v: mix }];
+  const mix = ambos.reduce((a, f) => a + TOT.map(s => f.r.por[s][0]).sort((x, y) => x.ref - y.ref)[0].precio, 0);  // entre Mercadona y Consum
+  const opciones = [...TOT.map(s => ({ k: "Todo en " + s, v: tot(s) })), { k: "Repartiendo (lo más barato de cada)", v: mix }];
   const min = Math.min(...opciones.map(o => o.v)), max = Math.max(...opciones.map(o => o.v));
-  const solo = SUPERS.map(s => [s, filas.filter(f => f.r.por[s] && !SUPERS.every(x => f.r.por[x]))]).filter(([, xs]) => xs.length);
+  const solo = TOT.map(s => [s, filas.filter(f => f.r.por[s] && !TOT.every(x => f.r.por[x]))]).filter(([, xs]) => xs.length);
   const nada = filas.filter(f => !f.r.best);
   let h = `<div class="opts">${opciones.map(o => `<div class="opt ${o.v === min ? "win" : ""}"><span class="k">${esc(o.k)}</span><b class="num">${eur(o.v)}</b>
     <span class="k">${o.v === min ? (max - min > 0.005 ? "La más barata · ahorras " + eur(max - min) : "Igual que las demás") : "+" + eur(o.v - min)}</span></div>`).join("")}</div>
-    <p class="a">Totales con los ${ambos.length} productos que hay en los dos supermercados, 1 envase de cada.${solo.map(([s, xs]) => ` Solo en ${s}: ${xs.map(f => esc(f.it.nombre)).join(", ")}.`).join("")}${nada.length ? " Sin precio: " + nada.map(f => esc(f.it.nombre)).join(", ") + "." : ""}</p>`;
+    <p class="a">Totales con los ${ambos.length} productos que hay en Mercadona y en Consum, 1 envase de cada. Las ofertas de Lidl salen en la tabla, producto a producto.${solo.map(([s, xs]) => ` Solo en ${s}: ${xs.map(f => esc(f.it.nombre)).join(", ")}.`).join("")}${nada.length ? " Sin precio: " + nada.map(f => esc(f.it.nombre)).join(", ") + "." : ""}</p>`;
   const orden = [...filas].sort((a, b) => (GRUPOS.indexOf(a.it.grupo) + 99) % 99 - (GRUPOS.indexOf(b.it.grupo) + 99) % 99 || (a.it.orden || 0) - (b.it.orden || 0));
   let g = null, rows = "";
   for (const { it, r } of orden) {
@@ -262,7 +265,7 @@ function renderLista() {
     const r = comparar(it), abierto = openDetail.has(it.id);
     const filas = [];
     for (const s of SUPERS) {
-      const xs = r.por[s]; if (!xs) { filas.push(`<div class="row"><span class="s">${s}</span><span class="a">No encontrado</span><span></span></div>`); continue; }
+      const xs = r.por[s]; if (!xs) { if (s !== "Lidl") filas.push(`<div class="row"><span class="s">${s}</span><span class="a">No encontrado</span><span></span></div>`); continue; }
       (abierto ? xs.slice(0, 6) : xs.slice(0, 1)).forEach((p, k) => filas.push(`<div class="row ${r.best === p ? "best" : ""}"><span class="s">${k ? "" : s}</span>
         <span class="a"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.nombre)}</a>${p.oferta ? '<span class="tag">oferta</span>' : ""}${p.antes ? " · antes " + eur(p.antes) : ""}</span>
         <span class="v num">${eur(p.precio)}<br><span class="a">${eur(p.ref)}/${esc(p.fmt)}</span></span></div>`));
@@ -350,11 +353,11 @@ async function cargarCatalogo() {
   const r = await fetch("catalogo.json?v=" + Date.now()); const d = await r.json();
   CAT = d.p.map(p => { const nombre = p[1], n = norm(nombre);
     return { super: SUPERS[p[0]], nombre, n, t: toks(n), precio: p[2], ref: p[3], fmt: p[4], oferta: !!p[5], antes: p[6], cat: d.cats[p[7]],
-      url: p[0] === 0 ? "https://tienda.mercadona.es/product/" + p[8] : "https://tienda.consum.es/es/p/" + p[8] }; });
+      url: p[0] === 0 ? "https://tienda.mercadona.es/product/" + p[8] : p[0] === 1 ? "https://tienda.consum.es/es/p/" + p[8] : "https://www.lidl.es" + p[8] }; });
   FOLLETO = d.folleto || []; OTRAS = d.otras || []; CATFECHA = d.fecha; FOLFECHA = d.folleto_fecha || "";
   const f = s => s ? s.split("-").reverse().join("/") : "";
   $("sub").textContent = `Gandia (46702) · precios del ${f(CATFECHA)}` + (FOLFECHA ? ` · folletos del ${f(FOLFECHA)}` : "");
-  $("foot").innerHTML = `<span>Mercadona y Consum: precio de su tienda online. Lidl, Aldi, Carrefour y Dia no venden por internet en Gandia: salen sus ofertas de folleto.</span>
+  $("foot").innerHTML = `<span>Mercadona y Consum: precio de su tienda online. Lidl: ofertas de comida de su web, se actualizan cada domingo por la noche (no vende online, así que solo salen las de la semana). Aldi, Carrefour y Dia: ofertas de folleto.</span>
     ${OTRAS.map(o => `<span>Otra oferta · ${esc(o.super)}: ${esc(o.texto)}</span>`).join("")}
     <span>Se compara el precio por kilo, litro o unidad. Lo que añades o marcas se guarda en este móvil. Para pasar la lista a otro móvil usa «Compartir mi lista».</span>`;
 }
